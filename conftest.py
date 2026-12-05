@@ -1,7 +1,7 @@
+import os
 import pytest
 from appium import webdriver
 from appium.options.common.base import AppiumOptions
-
 
 @pytest.fixture
 def driver():
@@ -10,6 +10,10 @@ def driver():
         "platformName": "Android",
         "appium:automationName": "UiAutomator2"
     })
-    drv = webdriver.Remote("http://127.0.0.1:4723", options=options)
+    appium_server = os.getenv(
+        "APPIUM_SERVER",
+        "http://127.0.0.1:4723"
+    )
+    drv = webdriver.Remote(appium_server, options=options)
     yield drv
     drv.quit()
