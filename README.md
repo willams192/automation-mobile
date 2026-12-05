@@ -15,11 +15,28 @@ Projeto de automação de testes mobile desenvolvido como atividade prática da 
 
 ```text
 automation-mobile/
-├── conftest.py              # Configurações e fixtures do Pytest (setup/teardown do driver Appium)
+├── conftest.py              # Configurações e fixtures do Pytest 
 ├── pages/
-│   ├── basePage.py          # Métodos base e ações genéricas reutilizáveis (cliques, esperas, etc.)
+│   ├── basePage.py          # Métodos base e ações genéricas reutilizáveis 
 │   ├── corridaPage.py       # Mapeamento de elementos e ações do fluxo de Corrida
 │   └── foodPage.py          # Mapeamento de elementos e ações do fluxo 99 Food
 └── tests/
     ├── test_99_corrida.py   # Cenários de teste automatizados para Corrida
-    └── test_99_favoritos.py # Cenários de teste automatizados para Favoritos / 99 Food
+    └── test_99_favoritos.py # Cenários de teste automatizados para Favoritos 
+
+```
+
+## Estrutura do Projeto
+
+Pré-requisitos: Python 3, Servidor Appium rodando, emulador ou dispositivo Android conectado via USB e o aplicativo 99 instalado.
+
+1. Clone o repositório e instale as dependências:
+   ```bash
+   cd automation-mobile
+   pip install pytest && pip install Appium-Python-Client
+   ```
+
+2. Com o servidor Appium iniciado (`appium`), execute os testes:
+   ```bash
+   pytest -v
+   ```
